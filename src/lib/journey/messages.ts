@@ -37,6 +37,11 @@ export type MessageFieldKey<E extends EntityKey> = E extends keyof MessageFields
 
 export const REQUIRED_MESSAGES: { [E in EntityKey]?: Partial<Record<MessageFieldKey<E>, string>> } = {
   // <custom:messages>
+  pakete: { bezeichnung: "Bitte die Bezeichnung des Pakets eingeben." },
+  allergene: { bezeichnung: "Bitte die Bezeichnung des Allergens eingeben." },
+  leihgeschirr: { bezeichnung: "Bitte die Bezeichnung des Leihgeschirrs eingeben." },
+  bestellungen: { vereinsname: "Bitte den Namen des Vereins eingeben.", festdatum: "Bitte Datum und Uhrzeit des Festes wählen.", hauptpaket: "Bitte ein Hauptpaket auswählen.", rechnung_vorname: "Bitte den Vornamen für die Rechnung eingeben.", rechnung_nachname: "Bitte den Nachnamen für die Rechnung eingeben.", rechnung_strasse: "Bitte die Straße der Rechnungsadresse eingeben.", rechnung_hausnummer: "Bitte die Hausnummer der Rechnungsadresse eingeben.", rechnung_plz: "Bitte die Postleitzahl der Rechnungsadresse eingeben.", rechnung_ort: "Bitte den Ort der Rechnungsadresse eingeben.", rechnung_telefon: "Bitte eine Telefonnummer für die Rechnung eingeben.", rechnung_email: "Bitte eine E-Mail-Adresse für die Rechnung eingeben.", liefer_vorname: "Bitte den Vornamen für die Lieferung eingeben.", liefer_nachname: "Bitte den Nachnamen für die Lieferung eingeben.", liefer_strasse: "Bitte die Straße der Lieferadresse eingeben.", liefer_hausnummer: "Bitte die Hausnummer der Lieferadresse eingeben.", liefer_plz: "Bitte die Postleitzahl der Lieferadresse eingeben.", liefer_ort: "Bitte den Ort der Lieferadresse eingeben.", liefer_telefon: "Bitte eine Telefonnummer für die Lieferung eingeben.", liefer_email: "Bitte eine E-Mail-Adresse für die Lieferung eingeben.", zahlart: "Bitte eine Zahlart wählen." },
+  bestellpositionen: { bestellung: "Bitte eine Bestellung auswählen.", gericht: "Bitte das Gericht eingeben.", anzahl: "Bitte die Anzahl eingeben." },
   // </custom:messages>
 };
 

@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconPhoneCall } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,7 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/bestellung-erfassen', label: { de: 'Bestellung telefonisch erfassen', en: 'Enter order for a customer' }, icon: IconPhoneCall, description: 'Das Team erfasst eine Bestellung mit Paketen, Kontakten und den Gerichten samt Allergenen und Leihgeschirr, wenn ein Verein nicht online bestellt.' },
   // </custom:intents>
 ];
 
@@ -52,7 +54,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
