@@ -1,0 +1,42 @@
+{
+  "PaketeDialog.tsx": {
+    "bezeichnung": "z. B. Grillpaket Klassik",
+    "beschreibung": "Was ist im Paket enthalten?",
+    "preis": "z. B. 18,50"
+  },
+  "AllergeneDialog.tsx": {
+    "bezeichnung": "z. B. Gluten, Nüsse, Laktose"
+  },
+  "LeihgeschirrDialog.tsx": {
+    "bezeichnung": "z. B. Kaffeetassen weiß",
+    "hinweis": "z. B. Spülen vor Rückgabe"
+  },
+  "BestellungenDialog.tsx": {
+    "vereinsname": "z. B. SV Musterstadt 1920",
+    "festdatum": "Wann findet das Fest statt?",
+    "hauptpaket": "Welches Hauptpaket?",
+    "extras": "Welche Extras dazu?",
+    "rechnung_vorname": "z. B. Anna",
+    "rechnung_nachname": "z. B. Müller",
+    "rechnung_strasse": "z. B. Hauptstraße",
+    "rechnung_hausnummer": "z. B. 12a",
+    "rechnung_plz": "z. B. 80331",
+    "rechnung_ort": "z. B. München",
+    "rechnung_email": "z. B. anna@verein.de",
+    "liefer_vorname": "z. B. Anna",
+    "liefer_nachname": "z. B. Müller",
+    "liefer_strasse": "z. B. Vereinsweg",
+    "liefer_hausnummer": "z. B. 3",
+    "liefer_plz": "z. B. 80331",
+    "liefer_ort": "z. B. München",
+    "liefer_email": "z. B. fest@verein.de",
+    "anmerkungen": "Besondere Wünsche oder Hinweise"
+  },
+  "BestellpositionenDialog.tsx": {
+    "bestellung": "Welche Bestellung?",
+    "gericht": "z. B. Bratwurst im Brötchen",
+    "anzahl": "z. B. 25",
+    "allergene": "Welche Allergene?",
+    "leihgeschirr": "Welches Leihgeschirr?"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Pakete": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Pakete sind reine Stammdaten mit einem Preis pro Person ohne Mengen- oder Datumsfelder, daher keine Formel."
+    },
+    "Allergene": {
+      "placeholders_set": 1,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten mit nur einem Textfeld, daher keine Formeln, Standardwerte oder Zahlenregeln."
+    },
+    "Leihgeschirr": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten mit zwei Textfeldern, daher keine Formeln, Standardwerte oder Zahlenregeln."
+    },
+    "Bestellungen": {
+      "placeholders_set": 19,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formel, da keine Menge oder Personenzahl vorhanden ist, mit der der Paketpreis multipliziert werden könnte, und Extras eine Mehrfachauswahl sind."
+    },
+    "Bestellpositionen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "anzahl"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da kein Preisfeld oder Datumspaar über applookup erreichbar ist; Anzahl bekommt den Standardwert 1."
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Kunden bestellen Catering für ihr Vereinsfest online ohne Login. Sie wählen ein Hauptpaket und können weitere Pakete als Extras ankreuzen. Je Gericht geben sie die Anzahl, zu beachtende Allergene und benötigtes Leihgeschirr an. Rechnungs- und Lieferkontakt werden getrennt erfasst. Nach dem Absenden erscheint sofort die Bestellnummer. Das Team pflegt Pakete, Allergene und Leihgeschirr und sieht die Bestellungen im Überblick. Online-Bezahlung per Karte oder Lastschrift kann hier nicht gebaut werden, die Zahlart wird nur als Wunsch erfasst.",
+    "outside_users": [
+      {
+        "who": "Kunden (Vereine)",
+        "does": "bestellen Catering online, wählen Pakete, Gerichte, Allergene und Leihgeschirr und geben Rechnungs- und Lieferkontakt an"
+      }
+    ],
+    "roles": [
+      "Catering-Team",
+      "Kunde (Verein)"
+    ],
+    "main_tasks": [
+      "Bestellung online aufgeben",
+      "Bestellnummer vergeben und anzeigen",
+      "Pakete, Allergene und Leihgeschirr pflegen",
+      "Bestellungen und Positionen prüfen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Catering-Team",
+        "role": "datenverarbeitung",
+        "apps": [
+          "bestellungen",
+          "bestellpositionen",
+          "pakete",
+          "allergene",
+          "leihgeschirr"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "bestellung-erfassen",
+      "label": {
+        "de": "Bestellung telefonisch erfassen",
+        "en": "Enter order for a customer"
+      },
+      "description": "Das Team erfasst eine Bestellung mit Paketen, Kontakten und den Gerichten samt Allergenen und Leihgeschirr, wenn ein Verein nicht online bestellt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "bestellungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "vereinsname": "user",
+            "festdatum": "user",
+            "hauptpaket": "picked",
+            "extras": "picked",
+            "rechnung_vorname": "user",
+            "rechnung_nachname": "user",
+            "rechnung_strasse": "user",
+            "rechnung_hausnummer": "user",
+            "rechnung_plz": "user",
+            "rechnung_ort": "user",
+            "rechnung_telefon": "user",
+            "rechnung_email": "user",
+            "liefer_vorname": "user",
+            "liefer_nachname": "user",
+            "liefer_strasse": "user",
+            "liefer_hausnummer": "user",
+            "liefer_plz": "user",
+            "liefer_ort": "user",
+            "liefer_telefon": "user",
+            "liefer_email": "user",
+            "zahlart": "user",
+            "anmerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "bestellpositionen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "bestellung": "picked",
+            "gericht": "user",
+            "anzahl": "user",
+            "allergene": "picked",
+            "leihgeschirr": "picked"
+          },
+          "multiple": true,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `bestellung-erfassen` — Bestellung telefonisch erfassen\nDas Team erfasst eine Bestellung mit Paketen, Kontakten und den Gerichten samt Allergenen und Leihgeschirr, wenn ein Verein nicht online bestellt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBestellungErfassenFlow } from '@/lib/journey/flows/BestellungErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: hauptpaket, extras, bestellung, allergene, leihgeschirr), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Verein, Festdatum, Hauptpaket und Extras aus der Paketliste wählen\n2. Rechnungskontakt und Lieferkontakt mit Name, Adresse, Telefon und E-Mail erfassen\n3. Zahlart wählen und Anmerkungen eintragen\n4. Mehrere Gerichte mit Anzahl, Allergenen und Leihgeschirr erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `bestellungen`:\n    - `vereinsname`: the user enters it (bind it through the layer: form.field/…)\n    - `festdatum`: the user enters it (bind it through the layer: form.field/…)\n    - `hauptpaket`: from the record the user picks in this flow\n    - `extras`: from the record the user picks in this flow\n    - `rechnung_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_plz`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_ort`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_telefon`: the user enters it (bind it through the layer: form.field/…)\n    - `rechnung_email`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_plz`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_ort`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_telefon`: the user enters it (bind it through the layer: form.field/…)\n    - `liefer_email`: the user enters it (bind it through the layer: form.field/…)\n    - `zahlart`: the user enters it (bind it through the layer: form.field/…)\n    - `anmerkungen`: the user enters it (bind it through the layer: form.field/…)\n- creates `bestellpositionen` — SEVERAL per run: `flow.lists.bestellpositionen` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.bestellpositionen}>` on their own step; the plan creates one record per entry:\n    - `bestellung`: from the record the user picks in this flow\n    - `gericht`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `allergene`: from the record the user picks in this flow\n    - `leihgeschirr`: from the record the user picks in this flow\n\n## Narrow these picks (the plan has no filter for them — J-3)\n- `bestellung` picks `bestellungen`, but it belongs to pakete, which this flow picks too: pass `where: { bestellung: r => … }` to the hook so the step offers only the records that belong here (the open ones, the ones of the picked parent) — never every record of every state\n\n## Success page\n- shows: `bestellungen.vereinsname`, `bestellungen.festdatum`, `bestellungen.hauptpaket`\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "catering-bestellen",
+      "purpose": "Kunden (Vereine) bestellen Catering ohne Login: Sie tragen Verein und Festdatum ein, wählen ein Hauptpaket und kreuzen weitere Pakete als Extras an, geben Rechnungs- und Lieferkontakt an und wählen die Zahlart als Wunsch. Je Gericht erfassen sie Anzahl, zu beachtende Allergene und benötigtes Leihgeschirr aus den Listen. Die Seite zeigt die Pakete mit Preis pro Person sowie die Allergen- und Leihgeschirrlisten. Nach dem Absenden erscheint die neue Bestellung samt Bestellnummer.",
+      "designed": false,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "pakete",
+          "columns": [
+            "bezeichnung",
+            "beschreibung",
+            "preis"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "allergene",
+          "columns": [
+            "bezeichnung"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "leihgeschirr",
+          "columns": [
+            "bezeichnung",
+            "hinweis"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "bestellungen",
+          "fields": {
+            "vereinsname": "user",
+            "festdatum": "user",
+            "hauptpaket": "picked",
+            "extras": "picked",
+            "rechnung_vorname": "user",
+            "rechnung_nachname": "user",
+            "rechnung_strasse": "user",
+            "rechnung_hausnummer": "user",
+            "rechnung_plz": "user",
+            "rechnung_ort": "user",
+            "rechnung_telefon": "user",
+            "rechnung_email": "user",
+            "liefer_vorname": "user",
+            "liefer_nachname": "user",
+            "liefer_strasse": "user",
+            "liefer_hausnummer": "user",
+            "liefer_plz": "user",
+            "liefer_ort": "user",
+            "liefer_telefon": "user",
+            "liefer_email": "user",
+            "zahlart": "user",
+            "anmerkungen": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "bestellpositionen",
+          "fields": {
+            "bestellung": "picked",
+            "gericht": "user",
+            "anzahl": "user",
+            "allergene": "picked",
+            "leihgeschirr": "picked"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `catering-bestellen`\nKunden (Vereine) bestellen Catering ohne Login: Sie tragen Verein und Festdatum ein, wählen ein Hauptpaket und kreuzen weitere Pakete als Extras an, geben Rechnungs- und Lieferkontakt an und wählen die Zahlart als Wunsch. Je Gericht erfassen sie Anzahl, zu beachtende Allergene und benötigtes Leihgeschirr aus den Listen. Die Seite zeigt die Pakete mit Preis pro Person sowie die Allergen- und Leihgeschirrlisten. Nach dem Absenden erscheint die neue Bestellung samt Bestellnummer.\n\n## Lists (declare exactly these in the surface)\n- `pakete`: columns `bezeichnung`, `beschreibung`, `preis`\n- `allergene`: columns `bezeichnung`\n- `leihgeschirr`: columns `bezeichnung`, `hinweis`\n\n## Creates (declare exactly these in the surface)\n- `bestellungen`: visitor fields `vereinsname`, `festdatum`, `hauptpaket`, `extras`, `rechnung_vorname`, `rechnung_nachname`, `rechnung_strasse`, `rechnung_hausnummer`, `rechnung_plz`, `rechnung_ort`, `rechnung_telefon`, `rechnung_email`, `liefer_vorname`, `liefer_nachname`, `liefer_strasse`, `liefer_hausnummer`, `liefer_plz`, `liefer_ort`, `liefer_telefon`, `liefer_email`, `zahlart`, `anmerkungen`\n- `bestellpositionen`: visitor fields `bestellung`, `gericht`, `anzahl`, `allergene`, `leihgeschirr`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Pakete, Allergene und Leihgeschirr als Listen pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Bestellungen einsehen, suchen und filtern",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {
+    "bestellungen": {
+      "vereinsname": "intent:bestellung-erfassen",
+      "festdatum": "intent:bestellung-erfassen",
+      "hauptpaket": "intent:bestellung-erfassen",
+      "extras": "intent:bestellung-erfassen",
+      "rechnung_vorname": "intent:bestellung-erfassen",
+      "rechnung_nachname": "intent:bestellung-erfassen",
+      "rechnung_strasse": "intent:bestellung-erfassen",
+      "rechnung_hausnummer": "intent:bestellung-erfassen",
+      "rechnung_plz": "intent:bestellung-erfassen",
+      "rechnung_ort": "intent:bestellung-erfassen",
+      "rechnung_telefon": "intent:bestellung-erfassen",
+      "rechnung_email": "intent:bestellung-erfassen",
+      "liefer_vorname": "intent:bestellung-erfassen",
+      "liefer_nachname": "intent:bestellung-erfassen",
+      "liefer_strasse": "intent:bestellung-erfassen",
+      "liefer_hausnummer": "intent:bestellung-erfassen",
+      "liefer_plz": "intent:bestellung-erfassen",
+      "liefer_ort": "intent:bestellung-erfassen",
+      "liefer_telefon": "intent:bestellung-erfassen",
+      "liefer_email": "intent:bestellung-erfassen",
+      "zahlart": "intent:bestellung-erfassen",
+      "anmerkungen": "intent:bestellung-erfassen"
+    },
+    "bestellpositionen": {
+      "bestellung": "intent:bestellung-erfassen",
+      "gericht": "intent:bestellung-erfassen",
+      "anzahl": "intent:bestellung-erfassen",
+      "allergene": "intent:bestellung-erfassen",
+      "leihgeschirr": "intent:bestellung-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Neue Bestellungen nach Festdatum",
+      "Bestellungen je Hauptpaket",
+      "Positionen mit Allergenen und Leihgeschirr je Bestellung"
+    ],
+    "hints": [
+      "Bestellungen nach Festdatum sortieren",
+      "Verteilung je Zahlart und Hauptpaket auf der Listenseite ansehen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

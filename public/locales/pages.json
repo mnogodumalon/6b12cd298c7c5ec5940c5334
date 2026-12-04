@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "en": {
+      "Aktuell stehen keine Feste an.": "No events coming up at the moment.",
+      "Allergen-Hinweise anstehender Feste": "Allergen notes for upcoming events",
+      "Als Nächstes: {0} — erstes Fest am {1}.": "Next up: {0} — first event on {1}.",
+      "Anstehende Feste": "Upcoming events",
+      "Bestellung": "Order",
+      "Bestellung telefonisch erfassen": "Enter order by phone",
+      "Bestellungen je Hauptpaket": "Orders by main package",
+      "Erste Bestellung anlegen": "Create first order",
+      "Hauptpaket": "Main package",
+      "Keine Allergen-Hinweise erfasst.": "No allergen notes recorded.",
+      "Keine anstehenden Positionen mit Allergen-Hinweis.": "No upcoming items with allergen notes.",
+      "Neue Bestellung": "New order",
+      "Noch keine Bestellung eingegangen. Lege die erste an oder teile den Bestelllink mit deinen Kunden.": "No orders received yet. Create the first one or share the order link with your customers.",
+      "Noch keine Bestellungen — sobald Kunden bestellen, siehst du sie hier.": "No orders yet — as soon as customers place orders, you'll see them here.",
+      "Ohne Positionen": "No items",
+      "Verteilung je Zahlart": "Distribution by payment method",
+      "Zahlart": "Payment method"
+    }
+  },
+  "v": 1
+}
